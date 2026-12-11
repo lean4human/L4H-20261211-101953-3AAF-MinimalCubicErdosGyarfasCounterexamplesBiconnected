@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Cubic means that $\\deg_G(v)=3$ for every vertex $v\\in V$. A cubic counterexample is a nonempty finite simple undirected cubic graph with no simple cycle of power-of-two length.",
+      "id": "cubic-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj],\n    (Nonempty V ∧ (∀ v : V, G.degree v = 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "containing no simple cycle of length $2^k$ for any integer $k\\ge 2$.",
+      "id": "cycle-exclusion",
+      "lean_fragment": "      ¬ (∃ v : V, ∃ c : G.Walk v v, c.IsCycle ∧\n        ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimality assumption means that for every cubic counterexample $H=(W,F)$,\n$$|V|<|W|\\quad\\text{or}\\quad (|V|=|W|\\ \\text{and}\\ |E|\\le |F|).$$\nThe graph class used for this comparison is the class of all cubic graphs. No bipartiteness or planarity is assumed. The assertion is conditional on the existence of such a minimal counterexample.",
+      "id": "relative-minimality",
+      "lean_fragment": "    (∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W)\n      [DecidableRel H.Adj],\n      (Nonempty W ∧ (∀ w : W, H.degree w = 3) ∧\n        ¬ (∃ w : W, ∃ c : H.Walk w w, c.IsCycle ∧\n          ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k)) →\n        (Fintype.card V < Fintype.card W ∨\n          (Fintype.card V = Fintype.card W ∧ G.edgeFinset.card ≤ H.edgeFinset.card))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture. Every such $G$ is biconnected. In other words, $G$ is connected and, for every $v\\in V$, the induced graph $G[V\\setminus\\{v\\}]$ is connected.",
+      "id": "vertex-biconnectivity",
+      "lean_fragment": "    G.Connected ∧ ∀ v : V, (G.induce {u : V | u ≠ v}).Connected",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e034451b6a71b13314971da1eccfac0ec08450f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the cubic biconnectivity conjecture with explicit comparisons across all finite cubic counterexamples. It asks for connectedness of the original graph and of the induced graph after deleting each vertex in turn.",
+      "credit": "Guillaume Ducoffe and Bogdan Dumitru posed the cubic biconnectivity question in Section Six of their September 2026 preprint. Paul Erdős and András Gyárfás proposed the underlying cycle conjecture.",
+      "motivation": "Additional structure could narrow the search for a smallest cubic counterexample to the Erdős–Gyárfás cycle conjecture. The source establishes a connectivity alternative that still allows a unique bridge.",
+      "statement": "Let $G=(V,E)$ be any nonempty finite simple undirected cubic graph containing no simple cycle of length $2^k$ for any integer $k\\ge 2$. Assume that $G$ minimizes the pair $(|V|,|E|)$ lexicographically among all such cubic counterexamples, including those on other finite vertex sets.\n\nConjecture. Every such $G$ is biconnected. In other words, $G$ is connected and, for every $v\\in V$, the induced graph $G[V\\setminus\\{v\\}]$ is connected.",
+      "title": "Are minimal cubic Erdős–Gyárfás counterexamples biconnected?"
+    },
+    "zh": {
+      "contribution": "本站将三正则双连通性猜想写成一个明确的形式命题，比较所有有限三正则反例，并要求原图以及逐个删去任意一个顶点所得的诱导子图都连通。",
+      "credit": "Guillaume Ducoffe 与 Bogdan Dumitru 在二零二六年九月预印本第六节提出三正则反例的双连通性猜想。其背景圈猜想由 Paul Erdős 与 András Gyárfás 提出。",
+      "motivation": "进一步限制极小三正则反例的结构，有助于缩小寻找 Erdős–Gyárfás 圈猜想反例的范围。原论文给出的连通性结论仍允许出现恰有一条桥的情况。",
+      "statement": "设 $G=(V,E)$ 是任意非空有限无向简单三正则图，且对每个整数 $k\\ge 2$，$G$ 都不含长度为 $2^k$ 的简单圈。假设 $G$ 在所有这样的三正则反例中按字典序极小化数对 $(|V|,|E|)$，其中比较对象包括其他有限顶点集上的三正则反例。\n\n猜想：每个这样的 $G$ 都是双连通的。也就是说，$G$ 连通，并且对每个 $v\\in V$，诱导子图 $G[V\\setminus\\{v\\}]$ 均连通。",
+      "title": "极小三正则 Erdős–Gyárfás 反例是否都是双连通的？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101953-3AAF-MinimalCubicErdosGyarfasCounterexamplesBiconnected",
+  "review_scope": {
+    "boundary_cases": "Minimum degree is meaningful on the nonempty domain. A nonempty simple cubic graph has at least four vertices. The first possible power-of-two cycle length is four, and tied vertex and edge counts are allowed.",
+    "correspondence": {
+      "conclusion": "The original graph is connected and, for every vertex, its induced subgraph on all the other vertices is connected. The definition is valid on the cubic domain, where every eligible graph has at least four vertices.",
+      "correspondence": "The target repeats the counterexample conditions for the outer graph and for each competitor, explicitly compares the two cardinalities, and uses the induced complement of a singleton to interpret deleting a vertex.",
+      "definitions": "Cubic means degree exactly three at each vertex. Counterexamples omit every simple cycle whose length is a power of two. Biconnectivity requires connectedness before and after deletion of each individual vertex.",
+      "hypotheses": "The outer graph is finite, nonempty, simple, undirected, and cubic, with the specified cycle exclusion. Its vertex and edge counts are lexicographically minimal among all graphs satisfying those same conditions.",
+      "reviewer": "site-review-WkmDRDqduLWRspTxX71y4CuOFUs_IKje-f0GzBr_oqE",
+      "scope": "This registration isolates the original cubic clause. The general biconnectivity and bipartite two-edge-connectivity clauses have their own graph classes and comparison sets.",
+      "source_statement": "Section Six on page twelve explicitly conjectures biconnectivity for every minimal cubic counterexample in the parenthetical cubic clause. Section One on page one gives the common graph and minimality conventions."
+    },
+    "dependencies": "The registered file imports Mathlib for finite simple graphs, walks, cycles, induced subgraphs, and connectedness. The source match uses the conventions in Section One and the conjecture in Section Six.",
+    "domains": "The two finite vertex types vary independently. A simple graph has symmetric loopless adjacency, and every finite graph can be presented with decidable vertex equality and adjacency.",
+    "nonvacuity": "The graph domain admits cubic graphs, whereas the existence of a cubic graph satisfying the cycle exclusion is left open. The implications assert a structural property conditional on counterexample status and relative minimality.",
+    "preparer": "site-publication-9e034451b6a71b13314971da1eccfac0ec08450f",
+    "reviewer": "site-review-WkmDRDqduLWRspTxX71y4CuOFUs_IKje-f0GzBr_oqE",
+    "source_sha256": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2",
+    "target_digest": "1e703f493a2a8240609d72fd565a0cfe46649e675387dc08cc2f17d67d04e72c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guillaume Ducoffe",
+      "Bogdan Dumitru"
+    ],
+    "locator": "Section Six, page twelve, parenthetical cubic clause of the biconnectivity conjecture. Definitions in Section One, page one.",
+    "path": "README.md",
+    "prior_credit": "The cubic biconnectivity conjecture was posed by Guillaume Ducoffe and Bogdan Dumitru in the first arXiv version of their paper on 23 September 2026. The underlying cycle conjecture is due to Paul Erdős and András Gyárfás. Theorem Two dot Five in the cited paper gives a structural alternative including the possibility of a unique bridge.",
+    "revision": "9e034451b6a71b13314971da1eccfac0ec08450f",
+    "sha256": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2"
+  },
+  "source_digest": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2",
+  "sources": {
+    "README.md": {
+      "sha256": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj],\n    (Nonempty V ∧ (∀ v : V, G.degree v = 3) ∧\n      ¬ (∃ v : V, ∃ c : G.Walk v v, c.IsCycle ∧\n        ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k)) →\n    (∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W)\n      [DecidableRel H.Adj],\n      (Nonempty W ∧ (∀ w : W, H.degree w = 3) ∧\n        ¬ (∃ w : W, ∃ c : H.Walk w w, c.IsCycle ∧\n          ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k)) →\n        (Fintype.card V < Fintype.card W ∨\n          (Fintype.card V = Fintype.card W ∧ G.edgeFinset.card ≤ H.edgeFinset.card))) →\n    G.Connected ∧ ∀ v : V, (G.induce {u : V | u ≠ v}).Connected\n",
+    "state": "preparing",
+    "target_digest": "1e703f493a2a8240609d72fd565a0cfe46649e675387dc08cc2f17d67d04e72c"
+  },
+  "target_id": "proposition"
+}
