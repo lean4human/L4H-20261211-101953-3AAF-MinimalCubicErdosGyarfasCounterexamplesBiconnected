@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty type would satisfy the universal degree equation vacuously and is explicitly excluded. Every nonempty simple cubic graph has at least four vertices.",
+      "clause": "cubic-domain",
+      "conclusion": "These conjuncts identify the admissible outer graphs. The consequent later imposes connectedness both on the outer graph and after each vertex deletion.",
+      "definitions": "A finite simple graph has symmetric loopless adjacency. Its degree counts distinct neighbors, matching the undirected simple graph convention on page one.",
+      "dependencies": "Mathlib supplies finite vertex types, simple graph adjacency, and vertex degree. The decidability instances enable those finite operations on ordinary finite graphs.",
+      "hypotheses": "Nonemptiness and degree exactly three are explicit conjuncts. The degree condition in the paper for a counterexample is automatically met within the cubic class.",
+      "nonvacuity": "Finite nonempty cubic graphs exist, for instance the complete graph on four vertices. The separate cycle exclusion controls which such graphs qualify as counterexamples.",
+      "quantifiers": "The target ranges over any finite vertex type and any graph on it. The requirement of degree exactly three applies at every vertex.",
+      "scope_and_credit": "Page one supplies the graph conventions. The explicit cubic restriction comes from the parenthetical clause posed by Ducoffe and Dumitru on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loopless simple graph has no simple cycle of length one or two. Integers at least two and natural exponents at least two enumerate the same relevant lengths.",
+      "clause": "cycle-exclusion",
+      "conclusion": "This is the counterexample assumption used before drawing the biconnectivity conclusion. The quantification forbids every permitted power-of-two length.",
+      "definitions": "A closed walk with the IsCycle predicate is a simple cycle. Its walk length counts edges and therefore gives the usual cycle length.",
+      "dependencies": "The cycle predicate and length come from Mathlib simple graph walks. Natural exponentiation compares the resulting length with an exact power of two.",
+      "hypotheses": "The cycle exclusion accompanies cubicity and nonemptiness. The same exclusion appears in the comparator premise for each candidate graph.",
+      "nonvacuity": "The negated existential characterizes membership in the hypothetical counterexample class. The conjecture leaves open whether any such member exists.",
+      "quantifiers": "The target denies the existence of any choice of base vertex, closed walk that is a simple cycle, and natural exponent at least two.",
+      "scope_and_credit": "The cycle exclusion is from the Erdős–Gyárfás conjecture as described on page one. The structural assertion about cubic counterexamples is due to Ducoffe and Dumitru.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equal pair satisfies the comparison, including the comparison with the outer graph itself. In a cubic graph the degree sum fixes the edge count from the vertex count, and the written tie-breaker preserves the source definition.",
+      "clause": "relative-minimality",
+      "conclusion": "The outer graph has either fewer vertices, or the same vertex count and at most as many edges. This establishes the exact second premise for the conjectured implication.",
+      "definitions": "Lexicographic minimality compares vertex cardinalities first, followed by edge cardinalities when vertex counts agree. Both pairs are measured in the same order.",
+      "dependencies": "Vertex counts use finite type cardinality and edge counts use the cardinality of the graph edge finset. Both count the objects in the source lexicographic pair.",
+      "hypotheses": "Each competitor has the same nonemptiness, cubic degree, and cycle exclusion constraints as the outer graph. The domain allows both bipartite and nonbipartite cubic graphs.",
+      "nonvacuity": "If any cubic counterexample exists, well-ordering of natural counts gives a least vertex count and then a least edge count among the ties. The target keeps this as a conditional setup.",
+      "quantifiers": "The comparison quantifies over every graph on every finite competitor type independently of the outer vertex type. Every qualifying competitor must satisfy the comparison.",
+      "scope_and_credit": "The definition is in Section One. Section Two explicitly distinguishes cubic minimality from unrestricted minimality, and Section Six conjectures the cubic specialization separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty simple cubic graph has at least four vertices, so the induced graph after deletion has at least three. Small-order convention differences for biconnectivity do not affect this target.",
+      "clause": "vertex-biconnectivity",
+      "conclusion": "The conjunction affirms connectedness before deletion and after deletion of each single vertex. This is the positive direction of the paper’s biconnectivity conjecture.",
+      "definitions": "The graph induced by vertices distinct from the chosen vertex retains all edges between the retained vertices. Connectedness of each such graph expresses the vertex deletion condition.",
+      "dependencies": "The conclusion uses Mathlib connectedness and induced subgraphs. Theorem Two dot Five of the paper gives a connectivity alternative that still allows a unique bridge.",
+      "hypotheses": "The conclusion is conditional on the exact cubic counterexample and the relative lexicographic minimum premises. The original graph is not required to be connected as a premise.",
+      "nonvacuity": "Both conjuncts express the proposed property of any minimal cubic counterexample. Neither requires separately producing a minimal counterexample.",
+      "quantifiers": "Under both premises the conclusion requires the graph to be connected and quantifies over every vertex as the candidate for deletion.",
+      "scope_and_credit": "Ducoffe and Dumitru proposed this vertex condition in the cubic clause of Section Six. The neighboring bipartite clause asks about deletion of edges in its own comparison class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f2d82f0b2f7cb31cd4be941ff8adf80a1752a3e2055c3c27c55694df1c2c521",
+  "repository": "lean4human/L4H-20261211-101953-3AAF-MinimalCubicErdosGyarfasCounterexamplesBiconnected",
+  "reviewer_operation": "site-review-WkmDRDqduLWRspTxX71y4CuOFUs_IKje-f0GzBr_oqE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One, page one, defines the graph convention, the forbidden cycles, and the relative lexicographic minimum. Section Six, page twelve, expressly asks whether every minimal cubic counterexample is biconnected. The clauses cover the entire cubic counterexample predicate, both comparisons across arbitrary finite competitors, and connectivity before and after each vertex deletion. The two neighboring conjectures concern independent graph classes. Theorem Two dot Five leaves the bridge case possible and does not settle this cubic conjecture.",
+  "source_digest": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2",
+  "target_id": "proposition"
+}
