@@ -24,6 +24,30 @@
           "value": "肯定解答将把极小三正则 Erdős–Gyárfás 反例限制在双连通图中，并加强原论文关于反例连通性的结构结论。"
         }
       },
+      "review": {
+        "boundary_cases": "Minimum degree is meaningful on the nonempty domain. A nonempty simple cubic graph has at least four vertices. The first possible power-of-two cycle length is four, and tied vertex and edge counts are allowed.",
+        "correspondence": {
+          "conclusion": "The original graph is connected and, for every vertex, its induced subgraph on all the other vertices is connected. The definition is valid on the cubic domain, where every eligible graph has at least four vertices.",
+          "correspondence": "The target repeats the counterexample conditions for the outer graph and for each competitor, explicitly compares the two cardinalities, and uses the induced complement of a singleton to interpret deleting a vertex.",
+          "definitions": "Cubic means degree exactly three at each vertex. Counterexamples omit every simple cycle whose length is a power of two. Biconnectivity requires connectedness before and after deletion of each individual vertex.",
+          "hypotheses": "The outer graph is finite, nonempty, simple, undirected, and cubic, with the specified cycle exclusion. Its vertex and edge counts are lexicographically minimal among all graphs satisfying those same conditions.",
+          "reviewer": "site-review-WkmDRDqduLWRspTxX71y4CuOFUs_IKje-f0GzBr_oqE",
+          "scope": "This registration isolates the original cubic clause. The general biconnectivity and bipartite two-edge-connectivity clauses have their own graph classes and comparison sets.",
+          "source_statement": "Section Six on page twelve explicitly conjectures biconnectivity for every minimal cubic counterexample in the parenthetical cubic clause. Section One on page one gives the common graph and minimality conventions."
+        },
+        "dependencies": "The registered file imports Mathlib for finite simple graphs, walks, cycles, induced subgraphs, and connectedness. The source match uses the conventions in Section One and the conjecture in Section Six.",
+        "domains": "The two finite vertex types vary independently. A simple graph has symmetric loopless adjacency, and every finite graph can be presented with decidable vertex equality and adjacency.",
+        "evidence": {
+          "audit_sha256": "d251320c1b310e4ca7d1afc3e14c8f19e5d2022eee47db335bc865088248436e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f2d82f0b2f7cb31cd4be941ff8adf80a1752a3e2055c3c27c55694df1c2c521"
+        },
+        "nonvacuity": "The graph domain admits cubic graphs, whereas the existence of a cubic graph satisfying the cycle exclusion is left open. The implications assert a structural property conditional on counterexample status and relative minimality.",
+        "preparer": "site-publication-9e034451b6a71b13314971da1eccfac0ec08450f",
+        "reviewer": "site-review-WkmDRDqduLWRspTxX71y4CuOFUs_IKje-f0GzBr_oqE",
+        "source_sha256": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2",
+        "target_digest": "1e703f493a2a8240609d72fd565a0cfe46649e675387dc08cc2f17d67d04e72c"
+      },
       "source": {
         "authors": [
           "Guillaume Ducoffe",
@@ -35,7 +59,7 @@
         "revision": "9e034451b6a71b13314971da1eccfac0ec08450f",
         "sha256": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e703f493a2a8240609d72fd565a0cfe46649e675387dc08cc2f17d67d04e72c"
     }
   }
