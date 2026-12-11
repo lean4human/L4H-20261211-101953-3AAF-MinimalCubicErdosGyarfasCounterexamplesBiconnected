@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101953-3AAF-MinimalCubicErdosGyarfasCounterexamplesBiconnected",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be any nonempty finite simple undirected cubic graph containing no simple cycle of length $2^k$ for any integer $k\\ge 2$. Assume that $G$ minimizes the pair $(|V|,|E|)$ lexicographically among all such cubic counterexamples, including those on other finite vertex sets.\n\nConjecture. Every such $G$ is biconnected. In other words, $G$ is connected and, for every $v\\in V$, the induced graph $G[V\\setminus\\{v\\}]$ is connected.",
+          "title": "Are minimal cubic Erdős–Gyárfás counterexamples biconnected?",
+          "value": "A positive answer would restrict minimal cubic Erdős–Gyárfás counterexamples to biconnected graphs and strengthen the connectivity alternative established in the paper."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是任意非空有限无向简单三正则图，且对每个整数 $k\\ge 2$，$G$ 都不含长度为 $2^k$ 的简单圈。假设 $G$ 在所有这样的三正则反例中按字典序极小化数对 $(|V|,|E|)$，其中比较对象包括其他有限顶点集上的三正则反例。\n\n猜想：每个这样的 $G$ 都是双连通的。也就是说，$G$ 连通，并且对每个 $v\\in V$，诱导子图 $G[V\\setminus\\{v\\}]$ 均连通。",
+          "title": "极小三正则 Erdős–Gyárfás 反例是否都是双连通的？",
+          "value": "肯定解答将把极小三正则 Erdős–Gyárfás 反例限制在双连通图中，并加强原论文关于反例连通性的结构结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guillaume Ducoffe",
+          "Bogdan Dumitru"
+        ],
+        "locator": "Section Six, page twelve, parenthetical cubic clause of the biconnectivity conjecture. Definitions in Section One, page one.",
+        "path": "README.md",
+        "prior_credit": "The cubic biconnectivity conjecture was posed by Guillaume Ducoffe and Bogdan Dumitru in the first arXiv version of their paper on 23 September 2026. The underlying cycle conjecture is due to Paul Erdős and András Gyárfás. Theorem Two dot Five in the cited paper gives a structural alternative including the possibility of a unique bridge.",
+        "revision": "9e034451b6a71b13314971da1eccfac0ec08450f",
+        "sha256": "7f4a3aabd78771014c47d7d77543171caaa82c79a5e60f208d897613fb72bda2"
+      },
+      "state": "preparing",
+      "target_digest": "1e703f493a2a8240609d72fd565a0cfe46649e675387dc08cc2f17d67d04e72c"
+    }
+  }
 }
